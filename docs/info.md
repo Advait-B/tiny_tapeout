@@ -9,12 +9,20 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+The design draws five checkerboard layers, each at a different scale. They scroll at different speeds every frame, which gives a parallax effect, and two of them use pixel dithering to look see-through. A 16-bit LFSR (a simple pseudo-random generator) picks a new random 6-bit colour for the front layer, and the other layers' colours are worked out from it. Standard 640x480 VGA timing comes from `hvsync_generator`.
 
 ## How to test
 
-Explain how to use your project
+Connect a TinyVGA PMOD to the outputs and a VGA monitor to it. Use `ui_in[2:0]` to set how often the colour changes:
+
+- `000`: freeze the current colour
+- `001`: every 1 s
+- `010`: every 3 s
+- `011`: every 5 s
+- `1xx`: every 10 s
+
+Pull reset low to restart.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+TinyVGA PMOD and a VGA monitor.
