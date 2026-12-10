@@ -6,7 +6,7 @@
 
 `default_nettype none
 
-module tt_um_advaitb_checkers(
+module tt_um_chomus_checkers(
   input  wire [7:0] ui_in,    // Dedicated inputs
   output wire [7:0] uo_out,   // Dedicated outputs
   input  wire [7:0] uio_in,   // IOs: Input path
@@ -81,7 +81,7 @@ module tt_um_advaitb_checkers(
       frames  <= 0;
       color_a <= lfsr[5:0];
     end else begin
-      frames  <= frames + 1;
+      frames <= frames + 1;
     end
   end
 
